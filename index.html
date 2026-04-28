@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimi K2.6 模型调研报告</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.8;max-width:800px;margin:0 auto;padding:40px 20px;background:#fafafa;color:#333}
+  h1{font-size:2.2rem;margin-bottom:10px;color:#1a1a1a}
+  h2{font-size:1.5rem;margin:40px 0 20px;border-bottom:2px solid #0066cc;padding-bottom:10px;color:#0066cc}
+  h3{font-size:1.2rem;margin:25px 0 15px;color:#333}
+  p{margin:15px 0}
+  ul,ol{margin:15px 0;padding-left:25px}
+  li{margin:8px 0}
+  table{width:100%;border-collapse:collapse;margin:20px 0;font-size:0.95rem}
+  th,td{border:1px solid #ddd;padding:12px;text-align:left}
+  th{background:#0066cc;color:#fff}
+  tr:nth-child(even){background:#f5f5f5}
+  .highlight{background:#fff8e0;padding:15px;border-radius:8px;margin:20px 0;border-left:4px solid #ffc107}
+  .note{background:#e3f2fd;padding:15px;border-radius:8px;margin:20px 0;border-left:4px solid #2196f3}
+  code{background:#f5f5f5;padding:2px 6px;border-radius:4px;font-family:"SF Mono",Monaco,monospace;font-size:0.9em}
+  pre{background:#1a1a1a;color:#fff;padding:20px;border-radius:8px;overflow-x:auto;margin:20px 0}
+  pre code{background:none;padding:0}
+  .meta{color:#666;font-size:0.9rem;margin-bottom:30px}
+  .update{color:#28a745;font-weight:600}
+</style>
+</head>
+<body>
+
+<h1>Kimi K2.6 模型调研报告</h1>
+<p class="meta">发布日期：2026年4月28日 | 来源：Moonshot AI</p>
+
+<div class="note">
+<p><strong>概要</strong>：Kimi K2.6 是月之暗面（Moonshot AI）于2026年4月21日发布的最新开源旗舰模型，在代码生成、长程任务执行与Agent集群能力方面实现全面升级。</p>
+</div>
+
+<h2>📊 核心参数</h2>
+
+<table>
+<tr><th>指标</th><th>数值</th></tr>
+<tr><td>总参数</td><td>1T (1万亿)</td></tr>
+<tr><td>激活参数</td><td>32B (320亿)</td></tr>
+<tr><td>专家数</td><td>384 (8激活+1共享)</td></tr>
+<tr><td>上下文</td><td>256K (262,144 tokens)</td></tr>
+<tr><td>层级</td><td>61层</td></tr>
+<tr><td>词汇表</td><td>160K</td></tr>
+<tr><td>注意力机制</td><td>MLA</td></tr>
+<tr><td>激活函数</td><td>SwiGLU</td></tr>
+<tr><td>视觉编码器</td><td>MoonViT 400M</td></tr>
+</table>
+
+<h2>🚀 核心能力</h2>
+
+<ul>
+<li><strong>长时程编码</strong>：支持12小时不间断运行，4000+次工具调用</li>
+<li><strong>Agent Swarm</strong>：支持300个子Agent并行协同</li>
+<li><strong>原生多模态</strong>：支持文本、图片、视频输入</li>
+<li><strong>思考模式</strong>：支持深度推理与非思考模式切换</li>
+</ul>
+
+<h2>📈 性能基准</h2>
+
+<table>
+<tr><th>基准</th><th>Kimi K2.6</th><th>GPT-5.4</th><th>Claude Opus 4.6</th></tr>
+<tr><td>Humanity's Last Exam</td><td class="update">54.0</td><td>52.1</td><td>53.0</td></tr>
+<tr><td>SWE-Bench Pro</td><td class="update">58.6%</td><td>57.7%</td><td>53.4%</td></tr>
+<tr><td>BrowseComp</td><td>83.2</td><td>82.7</td><td>83.7</td></tr>
+<tr><td>DeepSearchQA</td><td class="update">92.5%</td><td>78.6%</td><td>81.9%</td></tr>
+</table>
+
+<h2>💰 API 价格</h2>
+
+<table>
+<tr><th>模型</th><th>输入 / 1M tokens</th><th>输出 / 1M tokens</th></tr>
+<tr><td>Kimi K2.6</td><td class="update">~$0.60 (~¥4)</td><td>~$2.50 (~¥18)</td></tr>
+<tr><td>GPT-5.4</td><td>$2.50</td><td>$15.00</td></tr>
+<tr><td>Claude Opus 4.6</td><td>$15.00</td><td>$75.00</td></tr>
+</table>
+
+<div class="highlight">
+<p><strong>价格优势</strong>：Kimi K2.6 比 Claude Sonnet 4.6 便宜约 5-6 倍，比 GPT-5.4 便宜约 4 倍。</p>
+</div>
+
+<h2>🌐 可用平台</h2>
+
+<ul>
+<li><strong>Kimi.com</strong> - 网页端对话</li>
+<li><strong>Kimi App</strong> - 移动端应用</li>
+<li><strong>Kimi API</strong> - 开发者接口 (platform.moonshot.ai)</li>
+<li><strong>Kimi Code CLI</strong> - 编程助手</li>
+<li><strong>HuggingFace</strong> - 开源权重</li>
+</ul>
+
+<h2>📝 版本历史</h2>
+
+<table>
+<tr><th>版本</th><th>发布时间</th><th>主要特性</th></tr>
+<tr><td>Kimi K2</td><td>2025年7月</td><td>万亿参数MoE，Apache 2.0开源</td></tr>
+<tr><td>K2-Instruct-0905</td><td>2025年9月</td><td>SWE-bench 69.2%</td></tr>
+<tr><td>K2-Thinking</td><td>2025年11月</td><td>思维链推理</td></tr>
+<tr><td>K2.6 Code Preview</td><td>2026年4月13日</td><td>长时编码内测</td></tr>
+<tr><td>K2.6 GA</td><td>2026年4月21日</td><td>12小时运行、300 Agent Swarm</td></tr>
+</table>
+
+<h2>✅ 总结</h2>
+
+<p>Kimi K2.6 是目前开源最强Agent编码模型之一，在多个基准测试中持平或超越 GPT-5.4 和 Claude Opus 4.6。凭借300个子Agent集群和12小时长时程运行能力，为AI Agent应用提供了新的选择。</p>
+
+<p style="margin-top:40px;color:#666;font-size:0.9rem">
+报告生成时间：2026年4月28日<br>
+数据来源：Moonshot AI 官方、Kimi API 文档、HuggingFace
+</p>
+
+</body>
+</html>
